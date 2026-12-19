@@ -33,6 +33,13 @@ function Wait-SkydiveBar([bool]$Visible,[int]$Milliseconds) {
 }
 
 function Invoke-SkydiveCommand([string]$Command) {
+    if ($Command -eq 'Close') {
+        [Windows.Forms.SendKeys]::SendWait('^ ')
+        Start-Sleep -Milliseconds 500
+        [Windows.Forms.SendKeys]::SendWait('^ ')
+        if (Wait-SkydiveBar $false 750) { return 'Skydive bar hidden after two Ctrl+Space presses' }
+        return 'Skydive bar still visible after two Ctrl+Space presses'
+    }
     $bar = Get-SkydiveBar
     if ($Command -eq 'Wake' -and $bar.MainWindowTitle -eq 'Skydive task') {
         return 'Skydive voice task already visible'
@@ -46,7 +53,7 @@ function Invoke-SkydiveCommand([string]$Command) {
         if (Get-SkydiveBar) { return 'Skydive remained visible after two Ctrl+Space presses' }
     }
 
-    if ($Command -eq 'Close') { return 'Skydive bar hidden' }
+
     [Windows.Forms.SendKeys]::SendWait('^ ')
     if (Wait-SkydiveBar $true 1400) { return 'Skydive bar visible after Ctrl+Space' }
     return 'Ctrl+Space sent, Skydive bar was not detected'

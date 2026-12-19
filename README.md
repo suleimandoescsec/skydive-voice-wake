@@ -13,4 +13,4 @@ The helper uses the default microphone continuously while running. Recognition h
 
 The helper requires an installed en-US desktop recognizer and a Windows user session that can receive the Skydive shortcut. It does not start automatically at sign-in. This is an independent helper and is unaffiliated with OpenAI.
 
-The helper checks the default top-center overlay position on the primary display. It sends Ctrl+Space again on close only if the overlay stays visible after the first press. Opening from the hidden state starts a voice session on the tested Windows build.
+The helper checks the default top-center overlay position on the primary display. Goodbye sends Ctrl+Space twice, with a 500 ms pause between presses. Opening from the hidden state starts a voice session on the tested Windows build.
