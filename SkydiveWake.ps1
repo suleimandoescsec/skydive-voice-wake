@@ -81,9 +81,9 @@ try {
         $now = [DateTime]::UtcNow
         if ($result.Confidence -ge 0.65 -and ($now - $lastWake).TotalSeconds -ge 0.8) {
             $command = if ($result.Text -match '^good\s*bye ') { 'Close' } else { 'Wake' }
-            $action = Invoke-SkydiveCommand $command
+            $outcome = Invoke-SkydiveCommand $command
             $lastWake = $now
-            "Listening locally. PID $PID. Last command: $action at $($now.ToLocalTime())." | Set-Content -LiteralPath $statusPath
+            "Listening locally. PID $PID. Last command: $outcome at $($now.ToLocalTime())." | Set-Content -LiteralPath $statusPath
         }
     }
 }
