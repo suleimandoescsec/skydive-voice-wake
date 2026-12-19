@@ -12,3 +12,5 @@ A Windows helper by Suleiman Alnsour that opens and closes OpenAI Skydive by voi
 The helper uses the default microphone continuously while running. Recognition happens on the device. The helper stores no recordings and writes only its latest status and action time to `listener-status.txt`. Skydive handles its own voice session after it opens. Automatic shutoff is pending.
 
 The helper requires an installed en-US desktop recognizer and a Windows user session that can receive the Skydive shortcut. It does not start automatically at sign-in. This is an independent helper and is unaffiliated with OpenAI.
+
+On the tested Windows build, closing an active session can leave Skydive's idle bar visible. If opening shows **Control computer**, select the microphone in Skydive to start voice mode.
