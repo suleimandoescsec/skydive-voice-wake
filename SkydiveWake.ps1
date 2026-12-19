@@ -9,6 +9,7 @@ try {
     $grammar.Culture = $recognizer.RecognizerInfo.Culture
     $grammar.Append($phrases)
     $recognizer.LoadGrammar([System.Speech.Recognition.Grammar]::new($grammar))
+    $recognizer.EndSilenceTimeout = [TimeSpan]::FromMilliseconds(150)
     $recognizer.SetInputToDefaultAudioDevice()
     $null = Register-ObjectEvent $recognizer SpeechRecognized -SourceIdentifier WakePhrase
     $null = Register-ObjectEvent $recognizer RecognizeCompleted -SourceIdentifier ListenerCompleted
@@ -23,7 +24,7 @@ try {
         }
         $result = $speechEvent.SourceEventArgs.Result
         $now = [DateTime]::UtcNow
-        if ($result.Confidence -ge 0.65 -and ($now - $lastWake).TotalSeconds -ge 2) {
+        if ($result.Confidence -ge 0.65 -and ($now - $lastWake).TotalSeconds -ge 0.8) {
             if ($result.Text -match '^good\s*bye ') {
                 $windows = Get-Process -Name Skydive -ErrorAction SilentlyContinue |
                     Where-Object MainWindowHandle
